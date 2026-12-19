@@ -1,0 +1,17 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.git
+.env
+*.pem
+tests
+scripts
+samples
+docs
+data
+supabase_db_kit
+*.md
+requirements-dev.txt
+requirements-client.txt
+.ec2_state

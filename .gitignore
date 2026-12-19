@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.pem
+*.key
+*.tfstate
+*.tfstate.*
+.terraform/
+data/
+supabase_db_kit/
+*.csv.gz
+.ec2_state
+.idea/

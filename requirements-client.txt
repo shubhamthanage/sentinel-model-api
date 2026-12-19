@@ -1,0 +1,4 @@
+# for the laptop-side scripts (samples + benchmark), not the container
+requests==2.32.3
+pandas>=2.0
+python-dotenv>=1.0

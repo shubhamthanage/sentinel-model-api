@@ -1,0 +1,193 @@
+{
+  "model": "SENTINEL XGBoost baseline",
+  "model_file": "models/sentinel_xgb_baseline.json",
+  "model_trees": 181,
+  "created_at": "2026-11-29T12:38:27+00:00",
+  "threshold": 0.13850027322769165,
+  "threshold_reason": "minimises validation cost: missed fraud = average fraud amount, false alarm = Rs 200",
+  "features": [
+    "amount_to_avg_ratio",
+    "is_new_device",
+    "customer_merchant_distance_km",
+    "is_night",
+    "txn_count_last_1h",
+    "txn_amount_last_24h_paise",
+    "is_new_city",
+    "hour_of_day",
+    "has_recent_failures",
+    "is_new_account",
+    "distinct_customers_per_device_7d",
+    "combined_risk_flags",
+    "mcc_target_encoded_rate",
+    "missing_customer_location",
+    "missing_device",
+    "cold_start",
+    "log_amount",
+    "customer_age",
+    "account_age",
+    "previous_transactions",
+    "failed_transactions",
+    "payment_channel_UPI",
+    "payment_channel_card",
+    "payment_channel_net_banking",
+    "payment_channel_wallet",
+    "merchant_category_education",
+    "merchant_category_electronics",
+    "merchant_category_food",
+    "merchant_category_gaming",
+    "merchant_category_gift_cards",
+    "merchant_category_grocery",
+    "merchant_category_healthcare",
+    "merchant_category_other",
+    "merchant_category_quick_commerce",
+    "merchant_category_travel"
+  ],
+  "required_features": [
+    "amount_to_avg_ratio",
+    "is_new_device",
+    "customer_merchant_distance_km",
+    "is_night",
+    "txn_count_last_1h",
+    "txn_amount_last_24h_paise"
+  ],
+  "xgboost_params": {
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "min_child_weight": 5,
+    "scale_pos_weight": 12.96001498085915,
+    "n_estimators": 600,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "tree_method": "hist",
+    "eval_metric": "aucpr",
+    "early_stopping_rounds": 40,
+    "random_state": 42,
+    "best_iteration": 181,
+    "scale_pos_weight_name": "sqrt"
+  },
+  "training": {
+    "rows": 57785,
+    "fraud": 342,
+    "label_cutoff": "2025-10-31T18:30:00+00:00",
+    "leakage_rule": "train rows only if label_available_at <= cutoff"
+  },
+  "label_timeline": {
+    "train_label_cutoff": "2025-10-31T18:30:00+00:00",
+    "tune_label_cutoff": "2026-03-01T18:30:00+00:00",
+    "holdout_label_cutoff": "2026-04-29T18:30:00+00:00",
+    "rule": "validation labels used only after they are known (<= tune cutoff); no holdout label is known before the tune cutoff; holdout scored only after all its labels are known"
+  },
+  "validation": {
+    "xgboost": {
+      "threshold": 0.13850027322769165,
+      "precision": 0.18376068376068377,
+      "recall": 0.9662921348314607,
+      "f1": 0.3087971274685817,
+      "pr_auc": 0.36768189473923224,
+      "roc_auc": 0.9894757412095458,
+      "confusion_matrix": {
+        "tn": 13590,
+        "fp": 382,
+        "fn": 3,
+        "tp": 86
+      },
+      "flagged": 468,
+      "flag_rate": 0.033283550245359506,
+      "n": 14061,
+      "fraud": 89
+    },
+    "rules_r01_r06": {
+      "threshold": 3.0,
+      "precision": 0.07372400756143667,
+      "recall": 0.8764044943820225,
+      "f1": 0.13600697471665213,
+      "pr_auc": 0.18117812287727753,
+      "roc_auc": 0.9530308610801057,
+      "confusion_matrix": {
+        "tn": 12992,
+        "fp": 980,
+        "fn": 11,
+        "tp": 78
+      },
+      "flagged": 1058,
+      "flag_rate": 0.07524358153758623,
+      "n": 14061,
+      "fraud": 89
+    }
+  },
+  "holdout": {
+    "xgboost": {
+      "threshold": 0.13850027322769165,
+      "precision": 0.14442013129102846,
+      "recall": 0.9041095890410958,
+      "f1": 0.2490566037735849,
+      "pr_auc": 0.2725580757186182,
+      "roc_auc": 0.9854040580307922,
+      "confusion_matrix": {
+        "tn": 13425,
+        "fp": 391,
+        "fn": 7,
+        "tp": 66
+      },
+      "flagged": 457,
+      "flag_rate": 0.032903736770105836,
+      "n": 13889,
+      "fraud": 73,
+      "expected_cost_inr": 265529.8315204678,
+      "cost_if_no_model_inr": 1953582.52871345
+    },
+    "rules_r01_r06": {
+      "threshold": 3.0,
+      "precision": 0.06,
+      "recall": 0.821917808219178,
+      "f1": 0.11183597390493942,
+      "pr_auc": 0.12120873101207921,
+      "roc_auc": 0.9596412933981645,
+      "confusion_matrix": {
+        "tn": 12876,
+        "fp": 940,
+        "fn": 13,
+        "tp": 60
+      },
+      "flagged": 1000,
+      "flag_rate": 0.07199942400460796,
+      "n": 13889,
+      "fraud": 73,
+      "expected_cost_inr": 535898.2585380117,
+      "cost_if_no_model_inr": 1953582.52871345
+    }
+  },
+  "go_no_go_bar": {
+    "metric": "holdout PR-AUC",
+    "value": 0.2725580757186182,
+    "note": "a fine-tuned SENTINEL model must beat this on the same holdout"
+  },
+  "feature_importance_gain": {
+    "has_recent_failures": 780.291259765625,
+    "failed_transactions": 668.1340942382812,
+    "amount_to_avg_ratio": 239.19422912597656,
+    "combined_risk_flags": 65.61426544189453,
+    "log_amount": 61.55461120605469,
+    "is_night": 36.39807891845703,
+    "txn_count_last_1h": 33.210819244384766,
+    "hour_of_day": 26.860551834106445,
+    "customer_age": 26.56033706665039,
+    "merchant_category_electronics": 25.095237731933594,
+    "txn_amount_last_24h_paise": 24.65760612487793,
+    "customer_merchant_distance_km": 24.4054012298584,
+    "is_new_device": 24.383634567260742,
+    "mcc_target_encoded_rate": 24.091386795043945,
+    "previous_transactions": 22.842082977294922,
+    "is_new_account": 21.47367286682129,
+    "payment_channel_card": 20.361785888671875,
+    "merchant_category_quick_commerce": 19.791702270507812,
+    "account_age": 19.059524536132812,
+    "distinct_customers_per_device_7d": 17.99315071105957,
+    "payment_channel_wallet": 17.933427810668945,
+    "payment_channel_net_banking": 17.43044662475586,
+    "is_new_city": 15.82289981842041,
+    "merchant_category_gaming": 15.519206047058105,
+    "payment_channel_UPI": 14.033305168151855,
+    "merchant_category_gift_cards": 13.780438423156738
+  }
+}
